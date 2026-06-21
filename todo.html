@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My TO-DO</title>
+    <style>
+       body {
+    background-color: aqua;
+}
+
+#main {
+    text-align: center;
+}
+
+#home {
+    text-align: center;
+}
+
+#todoList{
+    display: block;
+    width: fit-content;
+    margin: 15px auto 0;
+    text-align: left;
+}
+    </style>
+</head>
+
+<body>
+
+    <h1 id="main">Enter your todos here</h1>
+    <br>
+    <div id="home">
+        <input type="text" id="input">
+        <button id="add">Add</button>
+        <button id="remove">Remove</button>
+
+        <ul id="todoList"></ul>
+    </div>
+
+
+
+    <script>
+        const addBtn = document.querySelector('#add');
+        const removeBtn = document.querySelector('#remove');
+        const addInput = document.querySelector('#input');
+        const todolist = document.querySelector('#todoList');
+
+        let arr = [];
+        addBtn.addEventListener('click', function (e) {
+            arr.push(addInput.value);
+            const li = document.createElement('li');
+            li.innerText = addInput.value;
+            todolist.appendChild(li);
+            addInput.value = '';
+            console.log(arr);
+        })
+        removeBtn.addEventListener('click', function (e) {
+            arr.pop();
+            const lastTodo = todolist.lastElementChild;
+            if (lastTodo) {
+                todolist.removeChild(lastTodo);
+            }
+
+            console.log(arr);
+        })
+
+
+
+    </script>
+</body>
+
+</html>
